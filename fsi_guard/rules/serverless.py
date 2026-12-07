@@ -27,6 +27,28 @@ def check_cloud_run_ingress(resource_name: str, config: Dict[str, Any]) -> List[
     return []
 
 
+def check_pubsub_cmek(resource_name: str, config: Dict[str, Any]) -> List[Finding]:
+    """Ensure Pub/Sub topics carrying financial events use CMEK."""
+    if config.get("kms_key_name"):
+        return []
+    return [
+        Finding(
+            rule_id="FSI-PUBSUB-001",
+            title="Pub/Sub topic missing CMEK encryption",
+            severity=Severity.HIGH,
+            resource_type="google_pubsub_topic",
+            resource_name=resource_name,
+            message="Pub/Sub topic does not specify kms_key_name.",
+            remediation="Assign a Cloud KMS key to kms_key_name for financial event streams.",
+            controls=[
+                ControlMapping("PCI-DSS v4.0", "3.5.1", "Encrypt stored message queues with managed keys."),
+                ControlMapping("APRA CPS 234", "Paragraph 21", "Protect sensitive messaging queues at rest."),
+            ],
+        )
+    ]
+
+
 SERVERLESS_RULES = {
     "google_cloud_run_v2_service": [check_cloud_run_ingress],
+    "google_pubsub_topic": [check_pubsub_cmek],
 }
