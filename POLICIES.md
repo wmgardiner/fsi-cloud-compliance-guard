@@ -16,3 +16,5 @@
 | `FSI-BQ-001` | `google_bigquery_dataset` | HIGH | PCI-DSS v4.0 3.5.1, DORA Art. 9 |
 | `FSI-GKE-001` | `google_container_cluster` | HIGH | PCI-DSS v4.0 1.3.2, DORA Art. 9 |
 | `FSI-GKE-002` | `google_container_cluster` | MEDIUM | SOC 2 CC6.1 |
+| `FSI-RUN-001` | `google_cloud_run_v2_service` | HIGH | PCI-DSS v4.0 1.3.1, DORA Art. 9 |
+| `FSI-PUBSUB-001` | `google_pubsub_topic` | HIGH | PCI-DSS v4.0 3.5.1, APRA CPS 234 |
