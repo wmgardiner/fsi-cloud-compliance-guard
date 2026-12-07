@@ -102,5 +102,18 @@ class TestComplianceScanner(unittest.TestCase):
         self.assertTrue(lines[0].startswith("severity,rule_id,"))
 
 
+    def test_cloud_run_ingress_rule(self) -> None:
+        iac = {
+            "resource": {
+                "google_cloud_run_v2_service": {
+                    "public_api": {"ingress": "INGRESS_TRAFFIC_ALL"},
+                    "internal_api": {"ingress": "INGRESS_TRAFFIC_INTERNAL_ONLY"},
+                }
+            }
+        }
+        findings = self.scanner.scan_dict(iac)
+        self.assertEqual([f.rule_id for f in findings], ["FSI-RUN-001"])
+
+
 if __name__ == "__main__":
     unittest.main()
