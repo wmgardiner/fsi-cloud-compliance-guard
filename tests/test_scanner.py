@@ -115,5 +115,18 @@ class TestComplianceScanner(unittest.TestCase):
         self.assertEqual([f.rule_id for f in findings], ["FSI-RUN-001"])
 
 
+    def test_pubsub_cmek_rule(self) -> None:
+        iac = {
+            "resource": {
+                "google_pubsub_topic": {
+                    "unencrypted_events": {},
+                    "encrypted_events": {"kms_key_name": "projects/p/locations/l/keyRings/r/cryptoKeys/k"},
+                }
+            }
+        }
+        findings = self.scanner.scan_dict(iac)
+        self.assertEqual([f.rule_id for f in findings], ["FSI-PUBSUB-001"])
+
+
 if __name__ == "__main__":
     unittest.main()
